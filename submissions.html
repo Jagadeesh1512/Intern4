@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View all contact form submissions saved locally for MainCrafts Technology.">
+  <title>MainCrafts Technology | Submissions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="logo" href="index.html" aria-label="MainCrafts Technology home">
+        <span class="logo-mark">M</span>
+        <span>MainCrafts Technology</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+        <li><a class="nav-link active" href="submissions.html">Submissions</a></li>
+        <li><a class="nav-link" href="tasks.html">Task Manager</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="page-hero submissions-hero">
+      <div class="container reveal">
+        <p class="eyebrow">LocalStorage data</p>
+        <h1>All <span>Submissions</span></h1>
+        <p>Every contact form submission saved in your browser's LocalStorage is listed here in real time.</p>
+      </div>
+    </section>
+
+    <!-- ===== SUBMISSIONS SECTION ===== -->
+    <section class="section submissions-section">
+      <div class="container">
+
+        <!-- Toolbar -->
+        <div class="submissions-toolbar reveal">
+          <div class="submissions-meta">
+            <i class="fa-solid fa-database"></i>
+            <span id="submissionCount">0 submissions stored</span>
+          </div>
+          <div class="submissions-actions">
+            <a class="btn btn-secondary" href="contact.html">
+              <i class="fa-solid fa-plus"></i> New Submission
+            </a>
+            <button class="btn btn-danger" id="clearAllBtn" type="button">
+              <i class="fa-solid fa-trash"></i> Clear All
+            </button>
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <div class="empty-state reveal" id="emptyState" hidden>
+          <div class="empty-icon">
+            <i class="fa-solid fa-inbox"></i>
+          </div>
+          <h2>No submissions yet</h2>
+          <p>When someone fills out the contact form, their message will appear here.</p>
+          <a class="btn btn-primary" href="contact.html">
+            <i class="fa-solid fa-paper-plane"></i> Go to Contact Form
+          </a>
+        </div>
+
+        <!-- Submissions list -->
+        <div class="submissions-grid" id="submissionsList" aria-live="polite" aria-label="Submissions list"></div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">
+            <span class="logo-mark">M</span>
+            <span>MainCrafts Technology</span>
+          </a>
+          <p>We craft modern digital products — from websites and apps to design systems — helping businesses move faster with confidence.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="submissions.html">Submissions</a></li>
+            <li><a href="tasks.html">Task Manager</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="contact.html">Web Development</a></li>
+            <li><a href="contact.html">App Development</a></li>
+            <li><a href="contact.html">UI/UX Design</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 MainCrafts Technology. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="js/script.js"></script>
+
+  <script>
+    /* ===== SUBMISSIONS PAGE LOGIC ===== */
+    const list        = document.getElementById("submissionsList");
+    const emptyState  = document.getElementById("emptyState");
+    const countLabel  = document.getElementById("submissionCount");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+
+    function getSubmissions() {
+      return JSON.parse(localStorage.getItem("contacts")) || [];
+    }
+
+    function saveSubmissions(data) {
+      localStorage.setItem("contacts", JSON.stringify(data));
+    }
+
+    function renderSubmissions() {
+      const submissions = getSubmissions();
+      list.innerHTML = "";
+
+      countLabel.textContent =
+        submissions.length === 0
+          ? "0 submissions stored"
+          : submissions.length === 1
+          ? "1 submission stored"
+          : `${submissions.length} submissions stored`;
+
+      if (submissions.length === 0) {
+        emptyState.hidden = false;
+        list.hidden = true;
+        clearAllBtn.disabled = true;
+        return;
+      }
+
+      emptyState.hidden = true;
+      list.hidden = false;
+      clearAllBtn.disabled = false;
+
+      // Newest first
+      [...submissions].reverse().forEach((s, reversedIndex) => {
+        const realIndex = submissions.length - 1 - reversedIndex;
+        const card = document.createElement("article");
+        card.className = "submission-card reveal";
+
+        card.innerHTML = `
+          <div class="submission-header">
+            <div class="submission-avatar">${s.name.trim().charAt(0).toUpperCase()}</div>
+            <div class="submission-meta">
+              <h3 class="submission-name">${escapeHtml(s.name)}</h3>
+              <a class="submission-email" href="mailto:${escapeHtml(s.email)}">${escapeHtml(s.email)}</a>
+            </div>
+            <div class="submission-badge">#${submissions.length - reversedIndex}</div>
+          </div>
+          <p class="submission-message">${escapeHtml(s.message)}</p>
+          <div class="submission-footer">
+            <span class="submission-date"><i class="fa-regular fa-clock"></i> ${escapeHtml(s.date || "")}</span>
+            <button class="btn-delete" data-index="${realIndex}" aria-label="Delete submission from ${escapeHtml(s.name)}" type="button">
+              <i class="fa-solid fa-trash-can"></i> Delete
+            </button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      // Trigger reveal animation
+      requestAnimationFrame(() => {
+        document.querySelectorAll(".submission-card.reveal").forEach((el) => {
+          el.classList.add("visible");
+        });
+      });
+
+      // Per-card delete
+      list.querySelectorAll(".btn-delete").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.dataset.index, 10);
+          const current = getSubmissions();
+          current.splice(idx, 1);
+          saveSubmissions(current);
+          renderSubmissions();
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Clear all
+    clearAllBtn.addEventListener("click", () => {
+      if (confirm("Are you sure you want to delete all submissions? This cannot be undone.")) {
+        localStorage.removeItem("contacts");
+        renderSubmissions();
+      }
+    });
+
+    // Initial render
+    renderSubmissions();
+  </script>
+
+</body>
+</html>

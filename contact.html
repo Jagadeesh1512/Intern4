@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact MainCrafts Technology for web development, app development, and UI/UX design projects.">
+  <title>MainCrafts Technology | Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="logo" href="index.html" aria-label="MainCrafts Technology home">
+        <span class="logo-mark">M</span>
+        <span>MainCrafts Technology</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link active" href="contact.html">Contact</a></li>
+        <li><a class="nav-link" href="submissions.html">Submissions</a></li>
+        <li><a class="nav-link" href="tasks.html">Task Manager</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero contact-hero">
+      <div class="container reveal">
+        <p class="eyebrow">Start a conversation</p>
+        <h1>Let's <span>Work Together</span></h1>
+        <p>Tell us what you want to build. We will help shape the next step with practical technical direction and a clear project plan.</p>
+      </div>
+    </section>
+
+    <section class="section contact-section">
+      <div class="container contact-grid">
+
+        <aside class="contact-info reveal" aria-label="Contact information">
+          <h2>Contact information</h2>
+          <div class="info-item">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <h3>Phone</h3>
+              <a href="tel:+919876543210">+91 98765 43210</a>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <h3>Email</h3>
+              <a href="mailto:hello@maincrafts.tech">hello@maincrafts.tech</a>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <h3>Address</h3>
+              <p>42 Innovation Park, Bengaluru, Karnataka, India</p>
+            </div>
+          </div>
+          <div class="map-placeholder" role="img" aria-label="Google map placeholder showing MainCrafts Technology office area">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>Google Map Placeholder</span>
+          </div>
+        </aside>
+
+        <div class="contact-panel reveal">
+          <h2>Send us a message</h2>
+          <p>We typically respond within 1 business day.</p>
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" autocomplete="name">
+              <small class="error-message" id="fullNameError"></small>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" autocomplete="email">
+              <small class="error-message" id="emailError"></small>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="6"></textarea>
+              <small class="error-message" id="messageError"></small>
+            </div>
+            <button class="btn btn-primary form-submit" type="submit">Submit Message</button>
+            <p class="success-message" id="successMessage" role="status"></p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">
+            <span class="logo-mark">M</span>
+            <span>MainCrafts Technology</span>
+          </a>
+          <p>We craft modern digital products — from websites and apps to design systems — helping businesses move faster with confidence.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="submissions.html">Submissions</a></li>
+            <li><a href="tasks.html">Task Manager</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="contact.html">Web Development</a></li>
+            <li><a href="contact.html">App Development</a></li>
+            <li><a href="contact.html">UI/UX Design</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 MainCrafts Technology. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
